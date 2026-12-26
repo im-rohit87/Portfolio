@@ -1,0 +1,443 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Rohit Kumar portfolio</title>
+<meta name="theme-color" content="#100F0D">
+<meta name="claude:search" content="Portfolio website for Rohit Kumar, a final-year computer science student and full-stack software engineer. Full-width photo hero, stats, about, featured projects with live demo links, experience, education, a photo gallery, resume download and contact links for email, phone, LinkedIn and GitHub.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;900&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: sticky text nav, full-bleed landscape photo hero, stat strip, then a single column of sections
+   with one landscape banner and a portrait-and-text about block. Dark first, warm saffron accent. */
+:root {
+  --bg: #100F0D;
+  --surface: #181613;
+  --fg: #F3EFE8;
+  --muted: #A39C90;
+  --line: #2C2822;
+  --accent: #F2A03D;
+  --accent-ink: #1A1205;
+  --display: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #F7F4EE;
+    --surface: #FFFFFF;
+    --fg: #181512;
+    --muted: #6B645A;
+    --line: #DDD6CA;
+    --accent: #B8600F;
+    --accent-ink: #FFFFFF;
+    color-scheme: light;
+  }
+}
+:root[data-theme="light"] {
+  --bg: #F7F4EE;
+  --surface: #FFFFFF;
+  --fg: #181512;
+  --muted: #6B645A;
+  --line: #DDD6CA;
+  --accent: #B8600F;
+  --accent-ink: #FFFFFF;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--display);
+  font-size: 16px;
+  line-height: 1.6;
+  padding-left: max(0px, env(safe-area-inset-left, 0px));
+  padding-right: max(0px, env(safe-area-inset-right, 0px));
+}
+img { display: block; max-width: 100%; height: auto; }
+a { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+h1, h2, h3 { font-family: var(--display); margin: 0; text-wrap: balance; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px)); }
+.wrap.narrow { max-width: 760px; }
+.label { font-family: var(--mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0 0 12px; }
+.section-title { font-size: clamp(30px, 5vw, 52px); font-weight: 900; letter-spacing: -.03em; line-height: 1.05; margin-bottom: 32px; }
+section { padding-block: clamp(56px, 9vw, 104px); }
+.rule { border-top: 1px solid var(--line); }
+
+/* Sticky nav */
+.nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--bg); border-bottom: 1px solid var(--line); }
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 58px; flex-wrap: wrap; padding-block: 8px; }
+.brand { font-weight: 700; text-decoration: none; color: var(--fg); letter-spacing: -.01em; }
+.nav ul { display: flex; flex-wrap: wrap; gap: 4px 18px; list-style: none; margin: 0; padding: 0; font-size: 14px; }
+.nav a { color: var(--muted); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+.nav a:hover { color: var(--fg); }
+
+/* Hero: split layout, text left and a clean portrait right */
+.hero { padding-block: clamp(48px, 8vw, 104px); border-bottom: 1px solid var(--line); }
+.hero-grid { display: grid; gap: clamp(28px, 5vw, 72px); grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); align-items: center; }
+.hero h1 { font-size: clamp(52px, 9vw, 120px); font-weight: 900; letter-spacing: -.045em; line-height: .92; }
+.hero .role { font-family: var(--mono); font-size: clamp(14px, 1.6vw, 16px); letter-spacing: .04em; color: var(--accent); margin: 22px 0 0; }
+.hero .tagline { font-size: clamp(18px, 2.2vw, 22px); line-height: 1.5; margin: 20px 0 0; max-width: 36ch; color: var(--fg); }
+.hero .photo { margin: 0; }
+.hero .photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 25%; border-radius: 6px; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.btn { display: inline-flex; align-items: center; min-height: 48px; padding: 12px 22px; border-radius: 999px; border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink); font-weight: 500; text-decoration: none; font-size: 15px; }
+.btn.ghost { background: transparent; color: var(--accent); }
+.btn:hover { filter: brightness(1.07); }
+@media (max-width: 760px) { .hero-grid { grid-template-columns: 1fr; } .hero .photo img { aspect-ratio: 4 / 5; max-height: 620px; } }
+
+/* Stat strip */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); border-bottom: 1px solid var(--line); }
+.stats div { padding: 28px 20px; border-right: 1px solid var(--line); min-width: 0; }
+.stats div:last-child { border-right: 0; }
+.stats strong { display: block; font-size: clamp(34px, 5vw, 52px); font-weight: 900; letter-spacing: -.03em; line-height: 1; color: var(--accent); font-variant-numeric: tabular-nums; }
+.stats span { display: block; margin-top: 8px; font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+
+/* Statement */
+.statement { font-size: clamp(28px, 4.6vw, 56px); font-weight: 500; letter-spacing: -.025em; line-height: 1.12; max-width: 24ch; }
+.statement em { font-style: italic; color: var(--accent); font-weight: 700; }
+
+/* Full-width banner */
+.banner { position: relative; }
+.banner img { width: 100%; height: clamp(260px, 46vw, 560px); object-fit: cover; object-position: 50% 45%; }
+
+/* About */
+.about { display: grid; gap: clamp(28px, 5vw, 64px); grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: start; }
+.about img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 30%; border-radius: 4px; }
+.about p { font-size: 18px; line-height: 1.65; margin: 0 0 16px; }
+.about .facts { margin-top: 24px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 20px; }
+.about .facts dt { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.about .facts dd { margin: 2px 0 0; font-size: 16px; }
+@media (max-width: 760px) { .about { grid-template-columns: 1fr; } .about img { aspect-ratio: 4 / 5; max-height: 560px; } }
+
+/* Projects */
+.counter { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+.project { display: grid; gap: 14px; padding-block: 28px; border-top: 1px solid var(--line); }
+.project-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 18px; min-width: 0; }
+.project h3 { font-size: clamp(24px, 3.4vw, 34px); font-weight: 700; letter-spacing: -.02em; line-height: 1.15; }
+.project-num { font-family: var(--mono); font-size: 13px; color: var(--accent); }
+.links { display: flex; flex-wrap: wrap; gap: 10px; }
+.links a { display: inline-flex; align-items: center; min-height: 40px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; color: var(--fg); font-size: 14px; }
+.links a:hover { border-color: var(--accent); color: var(--accent); }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 0; }
+.tags li { font-family: var(--mono); font-size: 12px; padding: 3px 10px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); }
+.project ul.points { margin: 0; padding-left: 20px; max-width: 70ch; }
+.project ul.points li { margin: 4px 0; }
+
+/* Gallery */
+.gallery { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+.gallery a { display: block; overflow: hidden; border-radius: 4px; background: var(--surface); }
+.gallery img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; transition: transform .5s ease; }
+.gallery a:hover img { transform: scale(1.04); }
+.gallery a.wide { grid-column: span 2; }
+.gallery a.wide img { aspect-ratio: 16 / 10; }
+@media (prefers-reduced-motion: reduce) { .gallery a:hover img { transform: none; } html { scroll-behavior: auto; } }
+@media (max-width: 520px) { .gallery a.wide { grid-column: span 1; } .gallery a.wide img { aspect-ratio: 4 / 5; } }
+
+/* Skills, experience, education */
+.two { display: grid; gap: clamp(24px, 5vw, 56px); grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+@media (max-width: 760px) { .two { grid-template-columns: 1fr; } }
+.group { padding-block: 18px; border-top: 1px solid var(--line); }
+.group h3 { font-size: 17px; font-weight: 700; margin-bottom: 10px; }
+.entry { padding-block: 18px; border-top: 1px solid var(--line); }
+.entry-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; }
+.entry h3 { font-size: 19px; font-weight: 700; }
+.meta { font-family: var(--mono); font-size: 13px; color: var(--muted); margin-top: 4px; }
+.entry ul { margin: 10px 0 0; padding-left: 20px; }
+.entry li { margin: 4px 0; }
+
+/* Contact */
+.contact-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px; min-width: 0; }
+.card .k { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.card .v { font-size: 18px; font-weight: 500; margin-top: 8px; overflow-wrap: anywhere; user-select: all; }
+.small-btn { margin-top: 14px; min-height: 40px; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--line); background: transparent; color: var(--fg); font: 500 14px var(--mono); cursor: pointer; }
+.small-btn:hover { border-color: var(--accent); color: var(--accent); }
+.social a { display: flex; justify-content: space-between; align-items: center; min-height: 48px; text-decoration: none; color: var(--fg); font-weight: 500; border-bottom: 1px solid var(--line); }
+.social a:last-child { border-bottom: 0; }
+.social a span:last-child { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+.social a:hover { color: var(--accent); }
+.copied { font-family: var(--mono); font-size: 13px; color: var(--accent); min-height: 1.4em; margin-top: 14px; }
+
+footer { border-top: 1px solid var(--line); padding-block: 28px 40px; font-family: var(--mono); font-size: 13px; color: var(--muted); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+footer a { color: var(--muted); min-height: 44px; display: inline-flex; align-items: center; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero .wrap > * { animation: rise .7s ease both; }
+  .hero .wrap > *:nth-child(2) { animation-delay: .08s; }
+  .hero .wrap > *:nth-child(3) { animation-delay: .16s; }
+  .hero .wrap > *:nth-child(4) { animation-delay: .24s; }
+  @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+}
+@media (max-width: 520px) {
+  .nav ul { gap: 2px 12px; font-size: 13px; }
+  .stats div { border-right: 0; border-bottom: 1px solid var(--line); }
+  .stats div:last-child { border-bottom: 0; }
+  .about .facts { grid-template-columns: 1fr; }
+}
+</style>
+
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#top">Rohit Kumar</a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="label">Software engineer · Full-stack</p>
+      <h1>Rohit Kumar</h1>
+      <p class="role">Final-year B.Tech CSE · Noida, India</p>
+      <p class="tagline">I build full-stack web apps: APIs in Python and FastAPI, interfaces in React and TypeScript.</p>
+      <div class="cta">
+        <a class="btn" href="#projects">View projects</a>
+        <a class="btn ghost" href="#contact">Contact me</a>
+      </div>
+    </div>
+    <figure class="photo">
+      <img src="photos/p07.jpg" alt="Portrait of Rohit Kumar in a navy shirt, standing in daylight" fetchpriority="high">
+    </figure>
+  </div>
+</header>
+
+<div class="stats" role="list">
+  <div role="listitem"><strong>2</strong><span>Featured projects</span></div>
+  <div role="listitem"><strong>1</strong><span>Internship</span></div>
+  <div role="listitem"><strong>2</strong><span>Job simulations</span></div>
+  <div role="listitem"><strong>2027</strong><span>B.Tech graduation</span></div>
+</div>
+
+<section>
+  <div class="wrap">
+    <p class="label">Who I am</p>
+    <p class="statement">I make software that works end to end, from the <em>database</em> to the screen.</p>
+  </div>
+</section>
+
+<div class="banner">
+  <img src="photos/p03.jpg" alt="Rohit Kumar at a viewpoint during a sunset over the hills" loading="lazy">
+</div>
+
+<section id="about">
+  <div class="wrap about">
+    <img src="photos/p07.jpg" alt="Portrait of Rohit Kumar in a navy shirt in front of India Gate" loading="lazy">
+    <div>
+      <p class="label">About</p>
+      <h2 class="section-title">Final-year engineer, full-stack builder.</h2>
+      <p>I am a final-year B.Tech Computer Science student. I build full-stack applications with React, TypeScript, FastAPI and Python, and I work with REST APIs, SQL databases and LLM integrations.</p>
+      <p>I like features that people can use from start to finish, and I'm looking for a Software Engineer role where I can ship them on a real codebase.</p>
+      <dl class="facts">
+        <div><dt>Based in</dt><dd>Noida, Uttar Pradesh</dd></div>
+        <div><dt>Open to</dt><dd>Software Engineer roles</dd></div>
+        <div><dt>Strongest in</dt><dd>Python, TypeScript, React</dd></div>
+        <div><dt>Education</dt><dd>B.Tech CSE, Lloyd Institute</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="rule">
+  <div class="wrap">
+    <p class="label">Selected work <span class="counter" id="counter"></span></p>
+    <h2 class="section-title">Projects</h2>
+    <div id="project-list"></div>
+  </div>
+</section>
+
+<section id="skills" class="rule">
+  <div class="wrap">
+    <p class="label">Toolkit</p>
+    <h2 class="section-title">Skills</h2>
+    <div class="two">
+      <div>
+        <div class="group"><h3>Languages</h3><ul class="tags"><li>Python</li><li>TypeScript</li><li>JavaScript (ES6+)</li><li>SQL</li><li>PHP</li></ul></div>
+        <div class="group"><h3>Frameworks and libraries</h3><ul class="tags"><li>React</li><li>FastAPI</li><li>SQLAlchemy</li><li>Streamlit</li><li>Tailwind CSS</li><li>Pandas</li><li>NumPy</li></ul></div>
+      </div>
+      <div>
+        <div class="group"><h3>Databases and tools</h3><ul class="tags"><li>MySQL</li><li>SQLite</li><li>Git</li><li>GitHub</li><li>Vite</li><li>pytest</li></ul></div>
+        <div class="group"><h3>Concepts</h3><ul class="tags"><li>Data structures and algorithms</li><li>OOP</li><li>REST APIs</li><li>JWT authentication</li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience" class="rule">
+  <div class="wrap two">
+    <div>
+      <p class="label">Background</p>
+      <h2 class="section-title">Experience</h2>
+      <article class="entry">
+        <div class="entry-head"><h3>Software Development Intern (PHP)</h3><span class="meta">Jul – Aug 2023</span></div>
+        <div class="meta">Meander Software Pvt. Ltd., Mohali</div>
+        <ul>
+          <li>Built dynamic web applications using PHP and MySQL, with end-to-end CRUD features.</li>
+          <li>Debugged and optimized front-end and back-end code.</li>
+        </ul>
+      </article>
+    </div>
+    <div>
+      <p class="label">Learning</p>
+      <h2 class="section-title">Education</h2>
+      <article class="entry">
+        <div class="entry-head"><h3>B.Tech, Computer Science and Engineering</h3><span class="meta">2024 – 2027</span></div>
+        <div class="meta">Lloyd Institute of Engineering &amp; Technology</div>
+      </article>
+      <article class="entry">
+        <div class="entry-head"><h3>Diploma, Computer Science and Engineering</h3><span class="meta">2021 – 2024</span></div>
+        <div class="meta">Govt. Polytechnic College, Mohali</div>
+      </article>
+      <article class="entry">
+        <div class="entry-head"><h3>Wells Fargo Software Engineering Job Simulation</h3><span class="meta">Oct 2025</span></div>
+      </article>
+      <article class="entry">
+        <div class="entry-head"><h3>Walmart USA Advanced Software Engineering Job Simulation</h3><span class="meta">Sep 2025</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="gallery" class="rule">
+  <div class="wrap">
+    <p class="label">Photos</p>
+    <h2 class="section-title">Gallery</h2>
+    <div class="gallery">
+      <a href="photos/p06.jpg" target="_blank" rel="noopener" class="wide"><img src="photos/p06.jpg" alt="Rohit Kumar on a railed terrace above a lit-up town at night" loading="lazy"></a>
+      <a href="photos/p01.jpg" target="_blank" rel="noopener"><img src="photos/p01.jpg" alt="Rohit Kumar in a green polo shirt beside a green mesh railing, with a temple on the hill behind" loading="lazy"></a>
+      <a href="photos/p04.jpg" target="_blank" rel="noopener"><img src="photos/p04.jpg" alt="Rohit Kumar leaning on a red railing with a town on the hillside behind him" loading="lazy"></a>
+      <a href="photos/p02.jpg" target="_blank" rel="noopener"><img src="photos/p02.jpg" alt="Silhouette of Rohit Kumar against a sunset sky" loading="lazy"></a>
+      <a href="photos/p08.jpg" target="_blank" rel="noopener"><img src="photos/p08.jpg" alt="Rohit Kumar in a navy shirt in front of India Gate" loading="lazy"></a>
+      <a href="photos/p10.jpg" target="_blank" rel="noopener"><img src="photos/p10.jpg" alt="Rohit Kumar leaning against a sandstone wall" loading="lazy"></a>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="rule">
+  <div class="wrap">
+    <p class="label">Get in touch</p>
+    <h2 class="section-title">Contact</h2>
+    <div class="contact-grid">
+      <div class="card">
+        <div class="k">Email</div>
+        <div class="v">kumarguptarohit066@gmail.com</div>
+        <button class="small-btn" data-copy="kumarguptarohit066@gmail.com">Copy email</button>
+      </div>
+      <div class="card">
+        <div class="k">Phone</div>
+        <div class="v">+91 8709278886</div>
+        <button class="small-btn" data-copy="+91 8709278886">Copy number</button>
+      </div>
+      <div class="card social">
+        <div class="k">Social</div>
+        <a href="https://www.linkedin.com/in/rohit1902" target="_blank" rel="noopener"><span>LinkedIn</span><span>/in/rohit1902</span></a>
+        <a href="https://github.com/im-rohit87" target="_blank" rel="noopener"><span>GitHub</span><span>/im-rohit87</span></a>
+      </div>
+      <div class="card">
+        <div class="k">Resume</div>
+        <div class="v">Full resume, one page</div>
+        <a class="btn" style="margin-top:14px" href="Rohit_Kumar_Resume.pdf" target="_blank" rel="noopener">Open resume (PDF)</a>
+      </div>
+    </div>
+    <p class="copied" id="copied" role="status" aria-live="polite"></p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Rohit Kumar · Noida, Uttar Pradesh</span>
+    <a href="#top">Back to top ↑</a>
+  </div>
+</footer>
+
+<script>
+// Add live demo URLs here. A project with an empty demo shows only its GitHub link.
+const PROJECTS = [
+  {
+    name: "Resume2Interview AI",
+    stack: ["React", "TypeScript", "FastAPI", "SQLAlchemy"],
+    demo: "https://resume2career-1.onrender.com/",
+    github: "https://github.com/im-rohit87",
+    points: [
+      "Built a full-stack app that parses PDF and DOCX resumes and scores them with transparent heuristic rules.",
+      "Implemented job description matching using TF-IDF cosine similarity and a skill taxonomy.",
+      "Developed adaptive mock interviews using Gemini/OpenAI APIs, with a curated question bank as fallback.",
+      "Added JWT authentication, downloadable PDF reports and pytest API integration tests."
+    ]
+  },
+  {
+    name: "Agentic AI Training and Student Management",
+    stack: ["Python", "Streamlit", "Pandas"],
+    demo: "",
+    github: "https://github.com/im-rohit87",
+    points: [
+      "Built a multi-page dashboard that automates grading, documentation and certificates.",
+      "Automated DOCX, PDF and PPTX document generation."
+    ]
+  }
+];
+
+const list = document.getElementById("project-list");
+PROJECTS.forEach((p, i) => {
+  const el = document.createElement("article");
+  el.className = "project";
+
+  const head = document.createElement("div");
+  head.className = "project-head";
+  const left = document.createElement("div");
+  const num = document.createElement("span");
+  num.className = "project-num";
+  num.textContent = String(i + 1).padStart(2, "0") + " / " + String(PROJECTS.length).padStart(2, "0");
+  const h = document.createElement("h3");
+  h.textContent = p.name;
+  left.append(num, h);
+
+  const links = document.createElement("div");
+  links.className = "links";
+  if (p.demo) {
+    const d = document.createElement("a");
+    d.href = p.demo; d.target = "_blank"; d.rel = "noopener"; d.textContent = "Live demo ↗";
+    links.appendChild(d);
+  }
+  const g = document.createElement("a");
+  g.href = p.github; g.target = "_blank"; g.rel = "noopener"; g.textContent = "GitHub ↗";
+  links.appendChild(g);
+  head.append(left, links);
+
+  const tags = document.createElement("ul");
+  tags.className = "tags";
+  p.stack.forEach(t => { const li = document.createElement("li"); li.textContent = t; tags.appendChild(li); });
+
+  const ul = document.createElement("ul");
+  ul.className = "points";
+  p.points.forEach(pt => { const li = document.createElement("li"); li.textContent = pt; ul.appendChild(li); });
+
+  el.append(head, tags, ul);
+  list.appendChild(el);
+});
+document.getElementById("counter").textContent = PROJECTS.length ? "· " + PROJECTS.length + " projects" : "";
+
+const note = document.getElementById("copied");
+document.querySelectorAll("[data-copy]").forEach(btn => {
+  btn.addEventListener("click", async () => {
+    const text = btn.getAttribute("data-copy");
+    try {
+      await navigator.clipboard.writeText(text);
+      note.textContent = "Copied: " + text;
+    } catch (e) {
+      note.textContent = "Select the text above to copy it.";
+    }
+  });
+});
+</script>
+
+</body></html>
